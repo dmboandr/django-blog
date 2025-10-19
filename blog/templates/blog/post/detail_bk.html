@@ -1,0 +1,39 @@
+{% extends "blog/base.html" %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+    <h2 class=""> {{ post.title }} </h2>
+    <p> {{ post.body }} </p>
+    <p> {{ post.author }} </p>
+    <p> 0{{ post.publish.day }}.0{{ post.publish.month }}.{{ post.publish.year }} </p>
+    <p>
+        <a href="{% url "post_share" post.id %}">Поделиться</a>
+    </p>
+
+    {% with comment.count as total_comments %}
+    <h2>
+        {{ total_comments }} comment {{ total_comments|pluralize }}
+    </h2>
+    {% endwith %}
+
+    {% for comment in comments %}
+
+        <div class="comment">
+            <p class="info">
+                Комментарий {{ forloop.counter }} оставленный {{ comment.name }}
+                {{ comment.created }}
+            </p>
+
+            {{ comment.body }}
+
+        </div>
+    {% empty %}
+        <p>
+            Еще нет комментариев...
+        </p>
+    {% endfor %}
+
+    {% include "blog/post/includes/comment_form.html" %}
+
+{% endblock %}
